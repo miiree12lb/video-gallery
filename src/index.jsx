@@ -44,90 +44,92 @@ import mapsThumb from "./assets/thumbnails/mapsThumb.png";
 import llmThumb from "./assets/thumbnails/llmThumb.png";
 import canadaThumb from "./assets/thumbnails/canadaThumb.png";
 
-// Videos are not bundled: they are served from /videos/ on the web server.
-// Locally they live in public/videos/ (ignored by git). To add a video, put the file
-// in public/videos/, upload it to the videos/ folder on Hostalia, and add a line like these.
-const menuMentorVideo = "/videos/menumentor.mp4";
-const diy66Video = "/videos/diy-route-66.mp4";
-// const prettySkiesVideo = "/videos/pretty-skies.mp4";
-// const mountainsVideo = "/videos/mountains.mp4";
-// const footballStadiumsVideo = "/videos/football-stadiums.mp4";
-const colorPaletteGeneratorVideo = "/videos/color-palette-generator.mp4";
-// const yaya80Video = "/videos/yaya-80.mp4";
-const reactHowToVideo = "/videos/react-how-to.mp4";
-const musicPlayerVideo = "/videos/music-player.mp4";
-const parallaxEffectVideo = "/videos/parallax-effect.mp4";
-const waveRepresentationVideo = "/videos/wave-representation.mp4";
-const mathsFunctionsViewerVideo = "/videos/maths-viewer.mp4";
-// const visitedCountries = "/videos/visited-countries.mp4";
-const loading = "/videos/loading.mp4";
-const intro = "/videos/intro.mp4";
-const orbit = "/videos/orbit.mp4";
-const star = "/videos/star.mp4";
-const packman = "/videos/packman.mp4";
-const barcelona = "/videos/barcelona.mp4";
-// const veler = "/videos/veler.mp4";
-const logo = "/videos/logo.mp4";
-const cookies = "/videos/cookies.mp4";
-const backend = "/videos/backend.mp4";
-const origens = "/videos/origens.mp4";
-const maps = "/videos/maps.mp4";
-const llm = "/videos/llm.mp4";
+// Videos are not bundled. In production they come from the address in VITE_VIDEO_BASE
+// (set in .env.production); locally they are served from public/videos/ (ignored by git).
+// To add a video: put the file in public/videos/, upload it to the video storage,
+// and add a line like these.
+const VIDEO_BASE = import.meta.env.VITE_VIDEO_BASE || "/videos/";
+const menuMentorVideo = `${VIDEO_BASE}menumentor.mp4`;
+const diy66Video = `${VIDEO_BASE}diy-route-66.mp4`;
+// const prettySkiesVideo = `${VIDEO_BASE}pretty-skies.mp4`;
+// const mountainsVideo = `${VIDEO_BASE}mountains.mp4`;
+// const footballStadiumsVideo = `${VIDEO_BASE}football-stadiums.mp4`;
+const colorPaletteGeneratorVideo = `${VIDEO_BASE}color-palette-generator.mp4`;
+// const yaya80Video = `${VIDEO_BASE}yaya-80.mp4`;
+const reactHowToVideo = `${VIDEO_BASE}react-how-to.mp4`;
+const musicPlayerVideo = `${VIDEO_BASE}music-player.mp4`;
+const parallaxEffectVideo = `${VIDEO_BASE}parallax-effect.mp4`;
+const waveRepresentationVideo = `${VIDEO_BASE}wave-representation.mp4`;
+const mathsFunctionsViewerVideo = `${VIDEO_BASE}maths-viewer.mp4`;
+// const visitedCountries = `${VIDEO_BASE}visited-countries.mp4`;
+const loading = `${VIDEO_BASE}loading.mp4`;
+const intro = `${VIDEO_BASE}intro.mp4`;
+const orbit = `${VIDEO_BASE}orbit.mp4`;
+const star = `${VIDEO_BASE}star.mp4`;
+const packman = `${VIDEO_BASE}packman.mp4`;
+const barcelona = `${VIDEO_BASE}barcelona.mp4`;
+// const veler = `${VIDEO_BASE}veler.mp4`;
+const logo = `${VIDEO_BASE}logo.mp4`;
+const cookies = `${VIDEO_BASE}cookies.mp4`;
+const backend = `${VIDEO_BASE}backend.mp4`;
+const origens = `${VIDEO_BASE}origens.mp4`;
+const maps = `${VIDEO_BASE}maps.mp4`;
+const llm = `${VIDEO_BASE}llm.mp4`;
 
-const arquitecteIa1 = "/videos/arquitecte-ia-1.mp4";
-const arquitecteIa2 = "/videos/arquitecte-ia-2.mp4";
-const arquitecteIa3 = "/videos/arquitecte-ia-3.mp4";
+const arquitecteIa1 = `${VIDEO_BASE}arquitecte-ia-1.mp4`;
+const arquitecteIa2 = `${VIDEO_BASE}arquitecte-ia-2.mp4`;
+const arquitecteIa3 = `${VIDEO_BASE}arquitecte-ia-3.mp4`;
 import arquitecteIa1Thumb from "./assets/thumbnails/arquitecte-ia-thumb-1.png";
 import arquitecteIa2Thumb from "./assets/thumbnails/arquitecte-ia-thumb-2.png";
 import arquitecteIa3Thumb from "./assets/thumbnails/arquitecte-ia-thumb-3.png";
 
-const paradigms1 = "/videos/paradigmes-1.mp4";
-const paradigms2 = "/videos/paradigmes-2.mp4";
-const paradigms3 = "/videos/paradigmes-3.mp4";
+const paradigms1 = `${VIDEO_BASE}paradigmes-1.mp4`;
+const paradigms2 = `${VIDEO_BASE}paradigmes-2.mp4`;
+const paradigms3 = `${VIDEO_BASE}paradigmes-3.mp4`;
 import paradigms1Thumb from "./assets/thumbnails/paradigmsThumb1.png";
 import paradigms2Thumb from "./assets/thumbnails/paradigmsThumb2.png";
 import paradigms3Thunb from "./assets/thumbnails/paradigmsThumb3.png";
 
-const digitalSecrets1 = "/videos/secrets-digitals-1.mp4";
-const digitalSecrets2 = "/videos/secrets-digitals-2.mp4";
-const digitalSecrets3 = "/videos/secrets-digitals-3.mp4";
-const digitalSecrets4 = "/videos/secrets-digitals-4.mp4";
-const digitalSecrets5 = "/videos/secrets-digitals-5.mp4";
+const digitalSecrets1 = `${VIDEO_BASE}secrets-digitals-1.mp4`;
+const digitalSecrets2 = `${VIDEO_BASE}secrets-digitals-2.mp4`;
+const digitalSecrets3 = `${VIDEO_BASE}secrets-digitals-3.mp4`;
+const digitalSecrets4 = `${VIDEO_BASE}secrets-digitals-4.mp4`;
+const digitalSecrets5 = `${VIDEO_BASE}secrets-digitals-5.mp4`;
 import digitalSecrets1Thumb from "./assets/thumbnails/digitalSecrets1Thumb.png";
 import digitalSecrets2Thumb from "./assets/thumbnails/digitalSecrets2Thumb.png";
 import digitalSecrets3Thumb from "./assets/thumbnails/digitalSecrets3Thumb.png";
 import digitalSecrets4Thumb from "./assets/thumbnails/digitalSecrets4Thumb.png";
 import digitalSecrets5Thumb from "./assets/thumbnails/digitalSecrets5Thumb.png";
 
-const ethicalCode1 = "/videos/codi-etic-1.mp4";
-const ethicalCode2 = "/videos/codi-etic-2.mp4";
-const ethicalCode3 = "/videos/codi-etic-3.mp4";
-const ethicalCode4 = "/videos/codi-etic-4.mp4";
+const ethicalCode1 = `${VIDEO_BASE}codi-etic-1.mp4`;
+const ethicalCode2 = `${VIDEO_BASE}codi-etic-2.mp4`;
+const ethicalCode3 = `${VIDEO_BASE}codi-etic-3.mp4`;
+const ethicalCode4 = `${VIDEO_BASE}codi-etic-4.mp4`;
 import ethicalCode1Thumb from "./assets/thumbnails/codiEtic1Thumb.jpg";
 import ethicalCode2Thumb from "./assets/thumbnails/codiEtic2Thumb.jpg";
 import ethicalCode3Thumb from "./assets/thumbnails/codiEtic3Thumb.jpg";
 import ethicalCode4Thumb from "./assets/thumbnails/codiEtic4Thumb.jpg";
 
-const algorithmOfLife1 = "/videos/algoritme-vida-1.mp4";
-const algorithmOfLife2 = "/videos/algoritme-vida-2.mp4";
-const algorithmOfLife3 = "/videos/algoritme-vida-3.mp4";
-const algorithmOfLife4 = "/videos/algoritme-vida-4.mp4";
+const algorithmOfLife1 = `${VIDEO_BASE}algoritme-vida-1.mp4`;
+const algorithmOfLife2 = `${VIDEO_BASE}algoritme-vida-2.mp4`;
+const algorithmOfLife3 = `${VIDEO_BASE}algoritme-vida-3.mp4`;
+const algorithmOfLife4 = `${VIDEO_BASE}algoritme-vida-4.mp4`;
 import algorithmOfLife1Thumb from "./assets/thumbnails/algoritmeVida1Thumb.jpg";
 import algorithmOfLife2Thumb from "./assets/thumbnails/algoritmeVida2Thumb.jpg";
 import algorithmOfLife3Thumb from "./assets/thumbnails/algoritmeVida3Thumb.jpg";
 import algorithmOfLife4Thumb from "./assets/thumbnails/algoritmeVida4Thumb.jpg";
 
-const overfitting = "/videos/overfitting.mp4";
-const weightsBiases = "/videos/weights-and-biases.mp4";
-const hiperfocus = "/videos/hiperfocus.mp4";
-const masking = "/videos/masking.mp4";
+const overfitting = `${VIDEO_BASE}overfitting.mp4`;
+const weightsBiases = `${VIDEO_BASE}weights-and-biases.mp4`;
+const hiperfocus = `${VIDEO_BASE}hiperfocus.mp4`;
+const masking = `${VIDEO_BASE}masking.mp4`;
 import overfittingThumb from "./assets/thumbnails/overfittingThumb.jpg";
 import weightsBiasesThumb from "./assets/thumbnails/weightsBiasesThumb.jpg";
 import hiperfocusThumb from "./assets/thumbnails/hiperfocusThumb.jpg";
 import maskingThumb from "./assets/thumbnails/maskingThumb.jpg";
 
-const aprendre = "/videos/aprendre.mp4";
-const turing = "/videos/turing.mp4";
+const aprendre = `${VIDEO_BASE}aprendre.mp4`;
+const turing = `${VIDEO_BASE}turing.mp4`;
 import aprendreThumb from "./assets/thumbnails/aprendreThumb.png";
 import turingThumb from "./assets/thumbnails/turingThumb.jpg";
 

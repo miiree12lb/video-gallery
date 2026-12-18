@@ -1,0 +1,11 @@
+// Cloudflare Workers configuration: serves the built site from build/ as a
+// single-page app (unknown paths like /coding return index.html).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "video-gallery",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,3 @@
+# Files in build/ that Cloudflare should not publish
+.htaccess
+.assetsignore
