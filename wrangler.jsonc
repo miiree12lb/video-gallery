@@ -7,5 +7,9 @@
   "assets": {
     "directory": "./build",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // The site's address; created and kept up to date on every deploy
+  "routes": [
+    { "pattern": "videos.miiree12lb.site", "custom_domain": true }
+  ]
 }
