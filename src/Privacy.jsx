@@ -40,7 +40,7 @@ export default function Privacy() {
                 <h1>Privacy notice</h1>
             </div>
 
-            <p className="legal-updated">Last updated: 13 November 2026</p>
+            <p className="legal-updated">Last updated: 18 December 2026</p>
 
             <h2>Who is responsible</h2>
             <p>
@@ -74,9 +74,16 @@ export default function Privacy() {
 
             <h2>Hosting</h2>
             <p>
-                The site is hosted by Hostalia, a hosting provider in Spain, which processes the server logs on my
-                behalf. The data stays within the European Union. The logs are kept only for the limited period set by
-                the hosting provider and are then deleted.
+                The site and its videos are hosted by Cloudflare, Inc., which processes the technical data described
+                above on my behalf, under its data processing terms. The video files are stored in Cloudflare's
+                Western Europe region, but pages and videos are delivered from the Cloudflare data centre nearest to
+                you, which can be outside the European Union. For transfers to the United States, Cloudflare relies on
+                its certification under the EU-U.S. Data Privacy Framework. The logs are kept only for a limited period
+                and are then deleted.
+            </p>
+            <p>
+                The previous address of this gallery, miiree12lb-video-gallery.com, is hosted by Hostalia in Spain
+                and only redirects visitors here until it expires.
             </p>
 
             <h2>Links to other sites</h2>
