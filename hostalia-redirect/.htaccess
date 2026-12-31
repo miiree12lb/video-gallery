@@ -1,0 +1,5 @@
+# Upload this file to the gallery folder on Hostalia (miiree12lb-video-gallery.com).
+# It permanently redirects every address on the old domain to the same page on the new one,
+# for example /coding -> https://videos.miiree12lb.site/coding
+
+Redirect permanent / https://videos.miiree12lb.site/
