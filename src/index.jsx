@@ -27,6 +27,7 @@ import parallaxEffectThumb from "./assets/thumbnails/parallaxThumb.png";
 import waveRepresentationThumb from "./assets/thumbnails/waveRepresentationThumb.png";
 import mathsFunctionsViewerThumb from "./assets/thumbnails/mathsViewerThumb.jpg";
 import recap2025Thumb from "./assets/thumbnails/2025Thumb.png";
+import recap2026Thumb from "./assets/thumbnails/2026Thumb.jpg";
 // import copenhagenThumb from "./assets/thumbnails/copenhagenThumb.jpg";
 // import visitedCountriesThumb from "./assets/thumbnails/visitedCountriesThumb.png";
 import loadingThumb from "./assets/thumbnails/loadingThumb.png";
@@ -186,6 +187,7 @@ function Root() {
     const videoParallax = { videoUrl: parallaxEffectVideo, vertical: true, title: "Parallax Effect", subtitle: "with React", thumbnail: parallaxEffectThumb };
     const videoWave = { videoUrl: waveRepresentationVideo, vertical: true, title: "Wave Representation", subtitle: "with React", thumbnail: waveRepresentationThumb };
     const video2025 = {instagramUrl: "https://www.instagram.com/reel/DS7R1dqDDot/", vertical: true, title: "2025", thumbnail: recap2025Thumb};
+    const video2026 = {instagramUrl: "https://www.instagram.com/reel/Dhnm0H1h4QE/", vertical: true, title: "2026", thumbnail: recap2026Thumb};
     // const videoVeler = {videoUrl: veler, vertical: false, title: "Veler", thumbnail: velerThumb};
     const videoCookies = {videoUrl: cookies, vertical: true, title: "Galetes", subtitle: "Cookies", thumbnail: cookiesThumb};
     const videoBackend = {videoUrl: backend, vertical: true, title: "Backend", thumbnail: backendThumb}
@@ -221,6 +223,7 @@ function Root() {
     // ];
 
     const initialRecapVideos = [
+        video2026,
         video2025,
         video2024
     ];
