@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import VideoSlider from "./VideoSlider.jsx";
 import ViewAll from "./ViewAll.jsx";
 import "@fontsource-variable/bricolage-grotesque";
 import './css/theme.css';
 import './css/root.css';
+import './css/motion.css';
+import useScrollReveal from "./scrollReveal.js";
 import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.jsx";
 import Privacy from "./Privacy.jsx";
@@ -22,10 +24,12 @@ import interrailThumb from "./assets/thumbnails/interrail.png";
 import colorPaletteGeneratorThumb from "./assets/thumbnails/colorPaletteGeneratorThumb.png";
 // import yaya80Thumb from "./assets/thumbnails/yaya80Thumb.JPG";
 import reactHowToThumb from "./assets/thumbnails/reactHowToThumb.png";
-import musicPlayerThumb from "./assets/thumbnails/musicPlayerThumb.png";
-import parallaxEffectThumb from "./assets/thumbnails/parallaxThumb.png";
-import waveRepresentationThumb from "./assets/thumbnails/waveRepresentationThumb.png";
-import mathsFunctionsViewerThumb from "./assets/thumbnails/mathsViewerThumb.jpg";
+import musicPlayerThumb from "./assets/thumbnails/musica-i-codi.webp";
+// The DIY section shows the same video with its own cover
+import musicPlayerDiyThumb from "./assets/thumbnails/music-player-diy.webp";
+import parallaxEffectThumb from "./assets/thumbnails/parallax.webp";
+import waveRepresentationThumb from "./assets/thumbnails/ones-audio.webp";
+import mathsFunctionsViewerThumb from "./assets/thumbnails/funcions.webp";
 import recap2025Thumb from "./assets/thumbnails/2025Thumb.png";
 import recap2026Thumb from "./assets/thumbnails/2026Thumb.jpg";
 // import copenhagenThumb from "./assets/thumbnails/copenhagenThumb.jpg";
@@ -38,11 +42,11 @@ import packmanThumb from "./assets/thumbnails/packmanThumb.png";
 import barcelonaThumb from "./assets/thumbnails/barcelonaThumb.png";
 // import velerThumb from "./assets/thumbnails/velerThumb.png";
 import logoThumb from "./assets/thumbnails/logoThumb.png";
-import cookiesThumb from "./assets/thumbnails/cookiesThumb.png";
-import backendThumb from "./assets/thumbnails/backendThumb.png";
-import origensThumb from "./assets/thumbnails/origensThumb.png";
-import mapsThumb from "./assets/thumbnails/mapsThumb.png";
-import llmThumb from "./assets/thumbnails/llmThumb.png";
+import cookiesThumb from "./assets/thumbnails/galetes.webp";
+import backendThumb from "./assets/thumbnails/http.webp";
+import origensThumb from "./assets/thumbnails/programar-cosa-de-dones.webp";
+import mapsThumb from "./assets/thumbnails/cami-mes-curt.webp";
+import llmThumb from "./assets/thumbnails/llm.webp";
 import canadaThumb from "./assets/thumbnails/canadaThumb.png";
 
 // Videos are not bundled. In production they come from the address in VITE_VIDEO_BASE
@@ -80,59 +84,59 @@ const llm = `${VIDEO_BASE}llm.mp4`;
 const arquitecteIa1 = `${VIDEO_BASE}arquitecte-ia-1.mp4`;
 const arquitecteIa2 = `${VIDEO_BASE}arquitecte-ia-2.mp4`;
 const arquitecteIa3 = `${VIDEO_BASE}arquitecte-ia-3.mp4`;
-import arquitecteIa1Thumb from "./assets/thumbnails/arquitecte-ia-thumb-1.png";
-import arquitecteIa2Thumb from "./assets/thumbnails/arquitecte-ia-thumb-2.png";
-import arquitecteIa3Thumb from "./assets/thumbnails/arquitecte-ia-thumb-3.png";
+import arquitecteIa1Thumb from "./assets/thumbnails/arquitecte-ia-1.webp";
+import arquitecteIa2Thumb from "./assets/thumbnails/arquitecte-ia-2.webp";
+import arquitecteIa3Thumb from "./assets/thumbnails/arquitecte-ia-3.webp";
 
 const paradigms1 = `${VIDEO_BASE}paradigmes-1.mp4`;
 const paradigms2 = `${VIDEO_BASE}paradigmes-2.mp4`;
 const paradigms3 = `${VIDEO_BASE}paradigmes-3.mp4`;
-import paradigms1Thumb from "./assets/thumbnails/paradigmsThumb1.png";
-import paradigms2Thumb from "./assets/thumbnails/paradigmsThumb2.png";
-import paradigms3Thunb from "./assets/thumbnails/paradigmsThumb3.png";
+import paradigms1Thumb from "./assets/thumbnails/paradigmes-1.webp";
+import paradigms2Thumb from "./assets/thumbnails/paradigmes-2.webp";
+import paradigms3Thunb from "./assets/thumbnails/paradigmes-3.webp";
 
 const digitalSecrets1 = `${VIDEO_BASE}secrets-digitals-1.mp4`;
 const digitalSecrets2 = `${VIDEO_BASE}secrets-digitals-2.mp4`;
 const digitalSecrets3 = `${VIDEO_BASE}secrets-digitals-3.mp4`;
 const digitalSecrets4 = `${VIDEO_BASE}secrets-digitals-4.mp4`;
 const digitalSecrets5 = `${VIDEO_BASE}secrets-digitals-5.mp4`;
-import digitalSecrets1Thumb from "./assets/thumbnails/digitalSecrets1Thumb.png";
-import digitalSecrets2Thumb from "./assets/thumbnails/digitalSecrets2Thumb.png";
-import digitalSecrets3Thumb from "./assets/thumbnails/digitalSecrets3Thumb.png";
-import digitalSecrets4Thumb from "./assets/thumbnails/digitalSecrets4Thumb.png";
-import digitalSecrets5Thumb from "./assets/thumbnails/digitalSecrets5Thumb.png";
+import digitalSecrets1Thumb from "./assets/thumbnails/secrets-1.webp";
+import digitalSecrets2Thumb from "./assets/thumbnails/secrets-2.webp";
+import digitalSecrets3Thumb from "./assets/thumbnails/secrets-3.webp";
+import digitalSecrets4Thumb from "./assets/thumbnails/secrets-4.webp";
+import digitalSecrets5Thumb from "./assets/thumbnails/secrets-5.webp";
 
 const ethicalCode1 = `${VIDEO_BASE}codi-etic-1.mp4`;
 const ethicalCode2 = `${VIDEO_BASE}codi-etic-2.mp4`;
 const ethicalCode3 = `${VIDEO_BASE}codi-etic-3.mp4`;
 const ethicalCode4 = `${VIDEO_BASE}codi-etic-4.mp4`;
-import ethicalCode1Thumb from "./assets/thumbnails/codiEtic1Thumb.jpg";
-import ethicalCode2Thumb from "./assets/thumbnails/codiEtic2Thumb.jpg";
-import ethicalCode3Thumb from "./assets/thumbnails/codiEtic3Thumb.jpg";
-import ethicalCode4Thumb from "./assets/thumbnails/codiEtic4Thumb.jpg";
+import ethicalCode1Thumb from "./assets/thumbnails/codi-etic-1.webp";
+import ethicalCode2Thumb from "./assets/thumbnails/codi-etic-2.webp";
+import ethicalCode3Thumb from "./assets/thumbnails/codi-etic-3.webp";
+import ethicalCode4Thumb from "./assets/thumbnails/codi-etic-4.webp";
 
 const algorithmOfLife1 = `${VIDEO_BASE}algoritme-vida-1.mp4`;
 const algorithmOfLife2 = `${VIDEO_BASE}algoritme-vida-2.mp4`;
 const algorithmOfLife3 = `${VIDEO_BASE}algoritme-vida-3.mp4`;
 const algorithmOfLife4 = `${VIDEO_BASE}algoritme-vida-4.mp4`;
-import algorithmOfLife1Thumb from "./assets/thumbnails/algoritmeVida1Thumb.jpg";
-import algorithmOfLife2Thumb from "./assets/thumbnails/algoritmeVida2Thumb.jpg";
-import algorithmOfLife3Thumb from "./assets/thumbnails/algoritmeVida3Thumb.jpg";
-import algorithmOfLife4Thumb from "./assets/thumbnails/algoritmeVida4Thumb.jpg";
+import algorithmOfLife1Thumb from "./assets/thumbnails/algoritme-vida-1.webp";
+import algorithmOfLife2Thumb from "./assets/thumbnails/algoritme-vida-2.webp";
+import algorithmOfLife3Thumb from "./assets/thumbnails/algoritme-vida-3.webp";
+import algorithmOfLife4Thumb from "./assets/thumbnails/algoritme-vida-4.webp";
 
 const overfitting = `${VIDEO_BASE}overfitting.mp4`;
 const weightsBiases = `${VIDEO_BASE}weights-and-biases.mp4`;
 const hiperfocus = `${VIDEO_BASE}hiperfocus.mp4`;
 const masking = `${VIDEO_BASE}masking.mp4`;
-import overfittingThumb from "./assets/thumbnails/overfittingThumb.jpg";
-import weightsBiasesThumb from "./assets/thumbnails/weightsBiasesThumb.jpg";
-import hiperfocusThumb from "./assets/thumbnails/hiperfocusThumb.jpg";
-import maskingThumb from "./assets/thumbnails/maskingThumb.jpg";
+import overfittingThumb from "./assets/thumbnails/overfitting.webp";
+import weightsBiasesThumb from "./assets/thumbnails/pesos-i-biaixos.webp";
+import hiperfocusThumb from "./assets/thumbnails/hiperfocus.webp";
+import maskingThumb from "./assets/thumbnails/masking.webp";
 
 const aprendre = `${VIDEO_BASE}aprendre.mp4`;
 const turing = `${VIDEO_BASE}turing.mp4`;
-import aprendreThumb from "./assets/thumbnails/aprendreThumb.png";
-import turingThumb from "./assets/thumbnails/turingThumb.jpg";
+import aprendreThumb from "./assets/thumbnails/respira-i-programa.webp";
+import turingThumb from "./assets/thumbnails/turing.webp";
 
 
 // Unique ids for the video lists (replaces the uuid package)
@@ -145,6 +149,30 @@ function Root() {
     const navigate = useNavigate();
     const location = useLocation();
     const viewRef = useRef(null);
+
+    // Every page starts at the very top: with a link, back/forward or a reload.
+    // Runs before the scroll effect so blocks are measured from the top.
+    useLayoutEffect(() => {
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
+
+    // Blocks come in and go out with the scroll
+    useScrollReveal(location.pathname);
+
+    // Browsers without page transitions: the new page fades in
+    const firstPage = useRef(true);
+    useLayoutEffect(() => {
+        if (firstPage.current) { firstPage.current = false; return; }
+        if (document.startViewTransition) return;
+        const route = document.getElementById("route");
+        if (!route) return;
+        route.classList.remove("page-enter");
+        void route.offsetWidth; // restart the animation
+        route.classList.add("page-enter");
+        const done = () => route.classList.remove("page-enter");
+        route.addEventListener("animationend", done, { once: true });
+    }, [location.pathname]);
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState("");
     const [theme, setTheme] = useState(() => {
@@ -184,6 +212,7 @@ function Root() {
     const videoInterrail = { instagramUrl: "https://www.instagram.com/reel/DOAykh5jNUN/", vertical: true, title: "Interrail", subtitle: "Summer '25", thumbnail: interrailThumb };
     // const videoPrettySkies = { videoUrl: prettySkiesVideo, vertical: true, title: "Pretty Skies", thumbnail: prettySkiesThumb };
     const videoMusicPlayer = { videoUrl: musicPlayerVideo, vertical: true, title: "Music Player", subtitle: "with React", thumbnail: musicPlayerThumb };
+    const videoMusicPlayerDiy = { ...videoMusicPlayer, thumbnail: musicPlayerDiyThumb };
     const videoParallax = { videoUrl: parallaxEffectVideo, vertical: true, title: "Parallax Effect", subtitle: "with React", thumbnail: parallaxEffectThumb };
     const videoWave = { videoUrl: waveRepresentationVideo, vertical: true, title: "Wave Representation", subtitle: "with React", thumbnail: waveRepresentationThumb };
     const video2025 = {instagramUrl: "https://www.instagram.com/reel/DS7R1dqDDot/", vertical: true, title: "2025", thumbnail: recap2025Thumb};
@@ -235,7 +264,7 @@ function Root() {
     ];
 
     const initialDiyVideos = [
-        videoMusicPlayer,
+        videoMusicPlayerDiy,
         { videoUrl: diy66Video, vertical: true, title: "Route 66", subtitle: "", thumbnail: diy66Thumb }
     ];
 
@@ -346,7 +375,7 @@ function Root() {
     };
 
     const handleViewAll = (path) => {
-        navigate(path);
+        navigate(path, { viewTransition: true });
     };
 
     const isHomePage = location.pathname === "/";
@@ -434,9 +463,7 @@ function Section({ title, videos, currentVideoId, setCurrentVideoId, onViewAll, 
 
 const rootElement = document.getElementById("root");
 if (rootElement) {
-    createRoot(rootElement).render(
-        <BrowserRouter>
-            <Root />
-        </BrowserRouter>
-    );
+    // Data router: needed for page transitions
+    const router = createBrowserRouter([{ path: "*", element: <Root /> }]);
+    createRoot(rootElement).render(<RouterProvider router={router} />);
 }

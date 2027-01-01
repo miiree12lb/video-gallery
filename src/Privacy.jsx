@@ -36,7 +36,7 @@ export default function Privacy() {
     return (
         <div className="legal-page">
             <div className="view-all-title">
-                <button type="button" className="text-link back-button" onClick={() => navigate("/")} aria-label="Back to the gallery">←</button>
+                <button type="button" className="text-link back-button" onClick={() => navigate("/", { viewTransition: true })} aria-label="Back to the gallery">←</button>
                 <h1>Privacy notice</h1>
             </div>
 

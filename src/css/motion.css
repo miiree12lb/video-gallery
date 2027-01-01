@@ -1,0 +1,42 @@
+/* Motion: page transitions and blocks that follow the scroll (same as miiree12lb.site).
+   Everything here is switched off for people who ask their system for reduced motion. */
+
+/* The navigation stays put while the page under it changes */
+#nav-container { view-transition-name: site-nav; }
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+        animation: 140ms ease-in both page-out;
+    }
+    ::view-transition-new(root) {
+        animation: 280ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both page-in;
+    }
+
+    @keyframes page-out {
+        to { opacity: 0; }
+    }
+    @keyframes page-in {
+        from { opacity: 0; transform: translateY(12px); }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Scroll: blocks fade in gradually as they come up the screen and fade out as they slide
+   under the navigation bar, following the scroll (src/scrollReveal.js sets their opacity).
+   What's on screen when a page opens rises in once with this animation. */
+@media (prefers-reduced-motion: no-preference) {
+    .reveal-intro { animation: reveal-intro 1s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+    @keyframes reveal-intro {
+        from { opacity: 0; transform: translateY(48px) scale(0.88); }
+    }
+
+    /* Browsers without page transitions: the new page fades in */
+    #route.page-enter { animation: page-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+}

@@ -91,7 +91,7 @@ function Navbar({ categories, selectedCategory, setSelectedCategory, searchQuery
             <nav id="nav" aria-label="Main">
                 {showLeft && (
                     <div className="nav-left">
-                        <Link to="/" className="nav-brand" aria-label="Video Gallery, home">
+                        <Link to="/" viewTransition className="nav-brand" aria-label="Video Gallery, home">
                             <img src={avatar} alt="" width="40" height="40" />
                             <span className="nav-brand-text">
                                 <strong>Video Gallery</strong>

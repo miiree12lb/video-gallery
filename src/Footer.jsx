@@ -25,7 +25,7 @@ export default function Footer() {
                     </div>
                 </nav>
                 <div id="footer-text">
-                    © Mireia Lopez Bruch 2024–2026 · <Link to="/privacy" className="footer-privacy-link">Privacy</Link>
+                    © Mireia Lopez Bruch 2024–2026 · <Link to="/privacy" viewTransition className="footer-privacy-link">Privacy</Link>
                 </div>
             </div>
         </footer>

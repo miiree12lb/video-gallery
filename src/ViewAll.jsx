@@ -30,7 +30,7 @@ function ViewAll({ title, videos, currentVideoId, setCurrentVideoId }) {
     return (
         <div className="view-all-container">
             <div className="view-all-title">
-                <button type="button" className="text-link back-button" onClick={() => navigate("/")} aria-label="Back to the gallery">←</button>
+                <button type="button" className="text-link back-button" onClick={() => navigate("/", { viewTransition: true })} aria-label="Back to the gallery">←</button>
                 <h1>{title}</h1>
             </div>
 
